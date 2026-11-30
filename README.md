@@ -27,7 +27,6 @@ and its default keys in `defaultHotkeys`.
 | Spotlight | `show` (`cah Space`): app / IntelliJ project launcher | |
 | Mouse | `show` (`ctrl-alt-cmd-M`): shows the mouse pointer (ping rings to 8.8.8.8) | |
 | TimeMachine | none; excludes caches and build folders from Time Machine on start | `rootDir`, `excludeDirs` |
-| Zoom | `meetings` (`cah Z`): join from Outlook, `share` (`⇧⌘ S`): start Zoom share | `meetings`, `microsoft` (see `init.js`) |
 | Calendar | `meetings` (`cah X`): join from macOS Calendar | `meetings` |
 | Mute | `toggle` (`ctrl⌥ Space`), `toggleAlt` (`F20`): microphone mute (also Zoom / Teams) | |
 | Spotify | `playpause` (`cah P`) | |

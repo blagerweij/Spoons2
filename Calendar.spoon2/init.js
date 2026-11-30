@@ -1,7 +1,7 @@
 // Pick a Zoom/Teams meeting (default Ctrl-Alt-Cmd + X) from the macOS Calendar (hs.eventkit),
 // covering meetings in progress or starting within the next 15 minutes,
 // plus the fixed meetings in the `meetings` setting.
-// NOTE: requires hs.eventkit support !!!
+// Requires Hammerspoon 2 1.0.0-beta.5+ (hs.eventkit + hs.permissions.requestCalendars).
 
 const cah = ["cmd", "alt", "ctrl"]
 const WINDOW_MS = 15 * 60 * 1000
@@ -46,11 +46,18 @@ function showMeetings() {
 }
 
 function pickMeeting() {
-    if (hs.eventkit.hasAccess()) return showMeetings()
-    hs.eventkit.requestAccess().then(granted => {
-        if (granted) showMeetings()
-        else hs.ui.alert("No calendar access for Hammerspoon").show()
-    })
+    // events() throws while calendar access is missing: ask for it, then retry once
+    try {
+        return showMeetings()
+    } catch (e) {
+        Promise.resolve(hs.permissions.requestCalendars()).then(() => {
+            try {
+                showMeetings()
+            } catch (err) {
+                hs.ui.alert("No calendar access for Hammerspoon").show()
+            }
+        })
+    }
 }
 
 const spoon = module.exports = {
