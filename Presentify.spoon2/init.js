@@ -132,8 +132,14 @@ function updateMouseTap() {
 
 const ctrl = (event) => event.flags.includes("ctrl")
 
-const mouseTap = hs.eventtap.addWatcher([types.mouseMoved, types.leftMouseDragged, types.flagsChanged], (event) => {
-    if (event.type === types.flagsChanged) {
+// beta5: event.type is undefined in callbacks, so use one watcher per type and pass the type along
+function watchEach(list, fn, listenOnly) {
+    const taps = list.map((t) => hs.eventtap.addWatcher([t], (event) => fn(event, t), listenOnly))
+    return { start: () => taps.forEach((t) => t.start()), stop: () => taps.forEach((t) => t.stop()) }
+}
+
+const mouseTap = watchEach([types.mouseMoved, types.leftMouseDragged, types.flagsChanged], (event, type) => {
+    if (type === types.flagsChanged) {
         if (pen) ctrl(event) ? pen.show() : pen.hide()
         return
     }
@@ -188,7 +194,7 @@ const menuEntries = () => [
     { title: "Thinner (-)", fn: () => thicker(-2) },
 ]
 
-const tap = hs.eventtap.addWatcher([types.leftMouseDown, types.leftMouseDragged, types.leftMouseUp, types.rightMouseDown], (event) => {
+const tap = watchEach([types.leftMouseDown, types.leftMouseDragged, types.leftMouseUp, types.rightMouseDown], (event, type) => {
     const p = event.location
     // let clicks on the menu bar through, so our menu can be opened
     const screen = canvasAt(canvases, p)
@@ -196,28 +202,28 @@ const tap = hs.eventtap.addWatcher([types.leftMouseDown, types.leftMouseDragged,
     const inBar = screen && p.y - screen.frame.y < menuBarHeight
     if (menuOpen) {
         // clicking the menu bar again closes it; releasing anywhere below it chose an item or dismissed it
-        if ((event.type === types.leftMouseDown && inBar) || (event.type === types.leftMouseUp && !inBar)) menuOpen = false
+        if ((type === types.leftMouseDown && inBar) || (type === types.leftMouseUp && !inBar)) menuOpen = false
         return hs.eventtap.emit
     }
     if (inBar) return hs.eventtap.emit
     // only Ctrl + click starts drawing (or the menu); a drag that started drawing continues even if Ctrl is released
-    const continuing = event.type === types.leftMouseDragged || event.type === types.leftMouseUp
+    const continuing = type === types.leftMouseDragged || type === types.leftMouseUp
     if (!(continuing ? current : ctrl(event))) return hs.eventtap.emit
-    if (event.type === types.rightMouseDown) {
+    if (type === types.rightMouseDown) {
         // a hidden item pops its menu up at the mouse pointer; later, because the menu blocks while it is open
         menuOpen = true
         hs.timer.doAfter(0, () => popup && popup.popUpMenu(menuEntries()))
         return hs.eventtap.consume
     }
     // consumed drags never reach mouseTap
-    if (event.type === types.leftMouseDragged) followMouse(p)
-    if (event.type === types.leftMouseDown) {
+    if (type === types.leftMouseDragged) followMouse(p)
+    if (type === types.leftMouseDown) {
         const c = canvasAt(canvases, p)
         if (c) {
             const points = [{ x: p.x - c.frame.x, y: p.y - c.frame.y }]
             current = { canvas: c.canvas, frame: c.frame, index: c.canvas.elementCount(), points }
         }
-    } else if (event.type === types.leftMouseDragged && current) {
+    } else if (type === types.leftMouseDragged && current) {
         // ponytail: free draw keeps every point and redraws the whole line per drag event; fine for sketches
         if (tool !== TOOLS.f) current.points.length = Math.min(current.points.length, 1)
         current.points.push({ x: p.x - current.frame.x, y: p.y - current.frame.y })
