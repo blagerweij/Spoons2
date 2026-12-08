@@ -8,11 +8,21 @@ const WINDOW_MS = 15 * 60 * 1000
 const TEAMS = "com.microsoft.teams2"
 const ZOOM = "us.zoom.xos"
 
+// Once the meeting has started, Zoom's "Meeting" menu appears: pick "Invite..."
+function openInvite(tries = 40) {
+    const zoom = hs.application.matchingBundleID(ZOOM)
+    // Zoom labels it "Invite..." or "Invite…" depending on version
+    const path = ["Invite...", "Invite\u2026"].map(i => ["Meeting", i]).find(p => zoom?.findMenuItemByPath(p))
+    if (path) zoom.selectMenuItemByPath(path)
+    else if (tries > 0) hs.timer.doAfter(0.5, () => openInvite(tries - 1))
+}
+
 function openMeeting(m) {
     if (!m) return
     if (m.id) {
         const pwd = m.pwd ? `&pwd=${m.pwd}` : ""
         hs.urlevent.openURLWithBundle(`zoommtg://zoom.us/join?confno=${m.id}${pwd}&zc=0`, ZOOM)
+        if (m.invite) openInvite()
     } else if (m.joinUrl) {
         hs.urlevent.openURL(m.joinUrl)
     } else if (m.teamsUrl) {
@@ -61,7 +71,8 @@ function pickMeeting() {
 }
 
 const spoon = module.exports = {
-    // fixed meetings, e.g. { text: "My Meeting", id: "123456789", pwd: "secret" }
+    // fixed meetings, e.g. { text: "My Meeting", id: "123456789", pwd: "secret", invite: true }
+    // invite: true opens Zoom's "Meeting > Invite..." once the meeting has started
     meetings: [],
 
     // Hotkey actions, bound by Hammerspoon, e.g. hs.spoons.use("Calendar", { hotkeys: { meetings: [["cmd", "alt"], "m"] } })
