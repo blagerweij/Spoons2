@@ -101,7 +101,7 @@ function pickMeeting() {
 
 const spoon = module.exports = {
     // JSON file with fixed meetings (root `meetings` array), see the format above
-    configFile: "zoom.json",
+    configFile: "calendar.json",
     // more fixed meetings, e.g. { text: "My Meeting", id: "123456789", pwd: "secret", invite: true }
     meetings: [],
 
