@@ -1,5 +1,5 @@
 //
-// Alternative for Apple Spotlight: apps + recent IntelliJ projects
+// Launcher (an alternative for Apple Spotlight): apps + recent IntelliJ projects
 //
 const cah = ["cmd", "alt", "ctrl"]
 const home = hs.fs.homeDirectory()
@@ -59,7 +59,7 @@ chooseApplication.onSelect = (result) => {
 }
 
 module.exports = {
-    // Hotkey actions, bound by Hammerspoon, e.g. hs.spoons.use("Spotlight", { hotkeys: { show: [["cmd"], "space"] } })
+    // Hotkey actions, bound by Hammerspoon, e.g. hs.spoons.use("RecentIDEA", { hotkeys: { show: [["cmd"], "space"] } })
     bindings: {
         show: { pressed: () => chooseApplication.show(), message: "Search apps and IntelliJ projects" },
     },

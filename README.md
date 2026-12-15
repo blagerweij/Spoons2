@@ -24,7 +24,7 @@ Click a Spoon for its documentation. `cah` below is `ctrl⌥⌘`.
 | [WindowManagement](WindowManagement.spoon2/README.md) | `maximize` (`⌥⌘ Return`), `left` (`cah Left`), `right` (`cah Right`) | |
 | [ScreenManagement](ScreenManagement.spoon2/README.md) | `next` (`cah Up`), `previous` (`cah Down`): move window to another screen | |
 | [TerminalSwitch](TerminalSwitch.spoon2/README.md) | `toggle` (`⌥ Space`): terminal / previous app | `terminalApp` (bundle ID) |
-| [Spotlight](Spotlight.spoon2/README.md) | `show` (`cah Space`): app / IntelliJ project launcher | |
+| [RecentIDEA](RecentIDEA.spoon2/README.md) | `show` (`cah Space`): app / IntelliJ project launcher | |
 | [Mouse](Mouse.spoon2/README.md) | `show` (`ctrl-alt-cmd-M`): shows the mouse pointer (ping rings to 8.8.8.8) | |
 | [TimeMachine](TimeMachine.spoon2/README.md) | none; excludes caches and build folders from Time Machine on start | `rootDir`, `excludeDirs` |
 | [Calendar](Calendar.spoon2/README.md) | `meetings` (`cah X`): join from macOS Calendar | `meetings` |
