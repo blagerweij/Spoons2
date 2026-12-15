@@ -4,6 +4,8 @@ A small replacement for mac-stats: one menu bar icon showing the CPU load histor
 (newest on the right) and, beside it, a capsule that fills up with the memory used. The capsule is green below 80%
 used, orange at 80-95% and red above 95%. Clicking the icon opens Activity Monitor. It has no hotkeys.
 
+![Stats menu bar icon](images/stats-menubar.png)
+
 ## Settings (`config`)
 
 | Setting | Default | Description |
