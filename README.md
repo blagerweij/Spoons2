@@ -19,7 +19,7 @@ and its default keys in `defaultHotkeys`.
 
 Click a Spoon for its documentation. `cah` below is `ctrl⌥⌘`.
 
-| [Spoon](Spoon.spoon2/README.md) | Actions (default key) | Settings (`config`) |
+| Spoon | Actions (default key) | Settings (`config`) |
 |-------|-----------------------|---------------------|
 | [WindowManagement](WindowManagement.spoon2/README.md) | `maximize` (`⌥⌘ Return`), `left` (`cah Left`), `right` (`cah Right`) | |
 | [ScreenManagement](ScreenManagement.spoon2/README.md) | `next` (`cah Up`), `previous` (`cah Down`): move window to another screen | |
