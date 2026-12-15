@@ -1,0 +1,6 @@
+{
+    "name": "Stats",
+    "author": "Barry Lagerweij",
+    "version": "1.0.0",
+    "description": "Menu bar icon with a CPU load area graph and a memory capsule; click to open Activity Monitor."
+}

@@ -35,5 +35,6 @@ and its default keys in `defaultHotkeys`.
 | Slack | `switchChannel` (`cah K`) | |
 | Clipboard | `show` (`cah V`): pick one of the last 10 copies (text / image) and paste it | `maxItems`, `maxAgeHours`, `thumbnailSize`, `chooserWidth`, `placeholder`, `skipTypes`, `secretTypes`, `passwordManagerExtensions` |
 | ModifiersBinding | none; calls your `action` when a modifier is tapped 2x / 3x in a row | `modifier` (`ctrl`/`alt`/`cmd`/`shift`), `presses` (`2`/`3`), `interval` (seconds), `action` (function) |
+| Stats | none; one menu bar icon: CPU load as an area graph with a memory capsule beside it (green < 80% used, orange 80-95%, red > 95%); click opens Activity Monitor | `cpu`, `memory` (both default `true`) |
 
 Presentify's drawing keys (`Esc`, `Ctrl Z`, `+` `-`) only exist while drawing and are fixed. With `drawHotkeys: true`, `Ctrl F` `L` `R` `O` (tool) and `Ctrl 1`-`6` (color) exist too.
