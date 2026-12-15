@@ -4,6 +4,8 @@ A small alternative to Apple Spotlight: a chooser that searches installed applic
 (`/Applications`, `/System/Applications`, including subfolders) and the recent IntelliJ IDEA projects.
 Pick an application to launch it, or a project to open it in IntelliJ.
 
+![Typing "spo" in the chooser](images/spotlight-search.png)
+
 | Action | Default key |
 |--------|-------------|
 | `show` | `ctrl⌥⌘ Space` |

@@ -4,6 +4,8 @@ Lost your pointer? The hotkey draws a ring that closes in on it, then sends out 
 for every ping to `8.8.8.8`. Green means the ping was answered, red means it failed, so it doubles as a quick
 connectivity check.
 
+![Green ripples around the pointer](images/mouse-ripples.png)
+
 | Action | Default key |
 |--------|-------------|
 | `show` | `ctrl⌥⌘ M` |

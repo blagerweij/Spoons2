@@ -7,6 +7,12 @@ Images get a thumbnail next to the chooser.
 Temporary and auto-generated clipboard content (per [nspasteboard.org](http://nspasteboard.org)) is never recorded.
 Passwords from 1Password and Bitwarden (app or Chrome extension) are recorded and pasteable, but shown masked.
 
+![Clipboard history chooser](images/clipboard-history.png)
+
+Images get a thumbnail to the right of the chooser:
+
+![Image entry with thumbnail](images/clipboard-image.png)
+
 | Action | Default key |
 |--------|-------------|
 | `show` | `ctrl⌥⌘ V` |

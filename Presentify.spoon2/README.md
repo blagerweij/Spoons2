@@ -8,7 +8,17 @@ Presentation tools for demos and screen sharing.
 | `spotlight` | `ctrl S` | dim everything except a circle around the mouse; press again to stop |
 | `highlight` | `ctrl H` | draw a circle around the mouse; press again to stop |
 
-## Drawing
+### Spotlight (`ctrl S`)
+
+![Spotlight](images/presentify-spotlight.png)
+
+### Highlight (`ctrl H`)
+
+![Highlight](images/presentify-highlight.png)
+
+## Drawing (`ctrl A`)
+
+![Drawing](images/presentify-draw.png)
 
 - Hold `ctrl` and use the left mouse button to draw. Without `ctrl`, clicks go to the apps below.
 - `ctrl Z` undoes the last shape, `+` / `-` change the thickness.
