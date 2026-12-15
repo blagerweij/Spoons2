@@ -1,0 +1,19 @@
+# OS X artifacts
+.DS_Store
+
+# Editor cruft
+*.swp
+
+## Build generated
+.build/
+build/
+artifacts/
+DerivedData/
+
+# Node.js
+node_modules/
+
+# Claude
+.claude/settings.local.json
+
+default.profraw
